@@ -65,6 +65,9 @@ def currency(x):
 
 # Main Routine
 
+# Initialise Variables
+MIN_BUDGET = 5
+
 # Program main heading
 print(make_statement("Budget Checker", "💰"))
 
@@ -78,7 +81,10 @@ if want_instructions == "yes":
 
 print()
 
-budget = int_check("Budget: ")
+budget = int_check("Budget: $")
 
-if budget < 5:
-    print(f"{budget} is too low")
+while budget < MIN_BUDGET:
+    print()
+
+if budget < MIN_BUDGET:
+    print(f"${budget} is too low. Please choose a budget of ${MIN_BUDGET} or higher.")
